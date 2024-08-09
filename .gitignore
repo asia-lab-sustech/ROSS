@@ -2,3 +2,4 @@
 # (must manually add models to override this)
 models/*
 *.swp
+build/*
