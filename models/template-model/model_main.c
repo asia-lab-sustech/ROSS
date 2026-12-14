@@ -8,6 +8,42 @@
 #include "ross.h"
 #include "model.h"
 
+void event_trace(message *m, tw_lp *lp, char *buffer, int *collect_flag)
+{
+    (void) m;
+    (void) lp;
+    (void) buffer;
+    (void) collect_flag;
+    return;
+}
+
+// void stats_collect(state *s, tw_lp *lp, char *buffer)
+// {
+	
+//     (void) s;
+//     (void) lp;
+//     (void) buffer;
+//     return;
+// }
+
+void sample_event_collect(state *s, tw_bf *b, tw_lp *lp, int *sample_buffer)
+{
+	sample_buffer[HELLO] = s->rcvd_count_H;
+	sample_buffer[GOODBYE] = s->rcvd_count_G;
+}
+
+st_model_types model_types[] = {
+    {(ev_trace_f) event_trace,  			/* function pointer to collect data about events for given LP */
+     0,										/* size of data collected from model for each event */
+    NULL, // (model_stat_f) stats_collect, 	/* function pointer to collect model-level data  (GVT-based and real-time sampling mode) */
+    0 , // sizeof(int),							/* size of data collected from model at sampling points */
+    (sample_event_f) sample_event_collect,				/* function pointer for virtual time sampling of model data */
+    NULL, //(sample_revent_f)				/* RC function pointer for virtual time sampling of model data */
+    2*sizeof(int)},										/* size of data collected using virtual time sampling */
+    {0}
+};
+
+
 // Define LP types
 //   these are the functions called by ROSS for each LP
 //   multiple sets can be defined (for multiple LP types)
@@ -77,6 +113,9 @@ int model_main (int argc, char* argv[]) {
 	// IF there are multiple LP types
 	//    you should define the mapping of GID -> lptype index
 	//g_tw_lp_typemap = &model_typemap;
+
+	// Set up the instrumentation (must before the call to tw_lp_setup_types())
+	g_st_model_types = model_types;
 
 	// set the global variable and initialize each LP's type
 	g_tw_lp_types = model_lps;
