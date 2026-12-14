@@ -118,7 +118,7 @@ void analysis_event(analysis_state *s, tw_bf *bf, analysis_msg *m, tw_lp *lp)
             if (model_lp->model_types == NULL || model_lp->model_types->sample_struct_sz == 0)
                 continue;
 
-            model_lp->model_types->sample_event_fn(model_lp->cur_state, bf, lp, sample->lp_data[i]);
+            model_lp->model_types->sample_event_fn(model_lp->cur_state, bf, model_lp, sample->lp_data[i]);
         }
 
         s->model_samples_current = s->model_samples_current->next;
@@ -169,7 +169,7 @@ void analysis_event_rc(analysis_state *s, tw_bf *bf, analysis_msg *m, tw_lp *lp)
                     model_lp = tw_getlocal_lp(s->lp_list[j]);
                     if (model_lp->model_types == NULL || model_lp->model_types->sample_struct_sz == 0)
                         continue;
-                    model_lp->model_types->sample_revent_fn(model_lp->cur_state, bf, lp, sample->lp_data[j]);
+                    model_lp->model_types->sample_revent_fn(model_lp->cur_state, bf, model_lp, sample->lp_data[j]);
                 }
 
                 sample->timestamp = TW_STIME_CRT(0);
